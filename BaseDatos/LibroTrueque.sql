@@ -1,4 +1,4 @@
-/* =====================================================================
+﻿/* =====================================================================
    LibroTrueque - Script de la base de datos
    Crea la base de datos, las tablas y algunos datos de prueba.
    Ejecutar completo en SQL Server Management Studio (F5).
@@ -93,33 +93,33 @@ GO
 DECLARE @clave CHAR(64) = CONVERT(CHAR(64), HASHBYTES('SHA2_256', CAST('123456' AS VARCHAR(50))), 2);
 
 INSERT INTO Usuarios (Nombre, Correo, Telefono, Contrasena) VALUES
-('María Pérez',     'maria@correo.com',  '809-555-1001', @clave),
-('Juan Rodríguez',  'juan@correo.com',   '829-555-2002', @clave),
-('Ana Martínez',    'ana@correo.com',    '849-555-3003', @clave),
-('Pedro Gómez',     'pedro@correo.com',  '809-555-4004', @clave);
+(N'María Pérez',     'maria@correo.com',  '809-555-1001', @clave),
+(N'Juan Rodríguez',  'juan@correo.com',   '829-555-2002', @clave),
+(N'Ana Martínez',    'ana@correo.com',    '849-555-3003', @clave),
+(N'Pedro Gómez',     'pedro@correo.com',  '809-555-4004', @clave);
 
 INSERT INTO Libros (UsuarioId, Titulo, Materia, Grado, Editorial, EstadoFisico, Disponible) VALUES
 -- Libros de María (Id 1)
-(1, 'Matemática 3',              'Matemática',          '3ro Primaria',  'Santillana', 'Bueno', 1),
-(1, 'Lengua Española 3',         'Lengua Española',     '3ro Primaria',  'SM',         'Usado', 1),
+(1, N'Matemática 3',              N'Matemática',          '3ro Primaria',  'Santillana', 'Bueno', 1),
+(1, N'Lengua Española 3',         N'Lengua Española',     '3ro Primaria',  'SM',         'Usado', 1),
 (1, 'Ciencias Naturales 5',      'Ciencias Naturales',  '5to Primaria',  'Norma',      'Nuevo', 1),
 -- Libros de Juan (Id 2)
-(2, 'Matemática 4',              'Matemática',          '4to Primaria',  'Santillana', 'Nuevo', 1),
+(2, N'Matemática 4',              N'Matemática',          '4to Primaria',  'Santillana', 'Nuevo', 1),
 (2, 'Ciencias Sociales 4',       'Ciencias Sociales',   '4to Primaria',  'SM',         'Bueno', 1),
-(2, 'Inglés Básico 1',           'Inglés',              '1ro Secundaria','Oxford',     'Bueno', 1),
+(2, N'Inglés Básico 1',           N'Inglés',              '1ro Secundaria','Oxford',     'Bueno', 1),
 -- Libros de Ana (Id 3)
-(3, 'Lengua Española 4',         'Lengua Española',     '4to Primaria',  'SM',         'Bueno', 1),
-(3, 'Matemática 1',              'Matemática',          '1ro Secundaria','Santillana', 'Usado', 0),
+(3, N'Lengua Española 4',         N'Lengua Española',     '4to Primaria',  'SM',         'Bueno', 1),
+(3, N'Matemática 1',              N'Matemática',          '1ro Secundaria','Santillana', 'Usado', 0),
 -- Libros de Pedro (Id 4)
 (4, 'Ciencias Naturales 4',      'Ciencias Naturales',  '4to Primaria',  'Norma',      'Bueno', 1),
-(4, 'Formación Integral 3',      'Formación Integral',  '3ro Primaria',  'Susaeta',    'Nuevo', 0);
+(4, N'Formación Integral 3',      N'Formación Integral',  '3ro Primaria',  'Susaeta',    'Nuevo', 0);
 
 INSERT INTO LibrosNecesitados (UsuarioId, Titulo, Materia, Grado) VALUES
-(1, 'Matemática 4',          'Matemática',        '4to Primaria'),
-(1, 'Lengua Española 4',     'Lengua Española',   '4to Primaria'),
+(1, N'Matemática 4',          N'Matemática',        '4to Primaria'),
+(1, N'Lengua Española 4',     N'Lengua Española',   '4to Primaria'),
 (2, 'Ciencias Naturales 5',  'Ciencias Naturales','5to Primaria'),
-(3, 'Matemática 3',          'Matemática',        '3ro Primaria'),
-(4, 'Inglés Básico 1',       'Inglés',            '1ro Secundaria');
+(3, N'Matemática 3',          N'Matemática',        '3ro Primaria'),
+(4, N'Inglés Básico 1',       N'Inglés',            '1ro Secundaria');
 
 -- Una propuesta pendiente: María ofrece "Matemática 3" (1) por "Matemática 4" de Juan (4)
 INSERT INTO Intercambios (LibroSolicitadoId, LibroOfrecidoId, SolicitanteId, Estado) VALUES
