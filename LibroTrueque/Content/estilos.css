@@ -157,3 +157,9 @@ input[type=text], input[type=email], input[type=tel], input[type=password], sele
 .boton-peligro:hover { background: #8f1515; }
 .boton-exito { background: var(--verde); }
 .boton-exito:hover { background: #0f6430; }
+
+/* ---------- Catálogo ---------- */
+.buscador { display: grid; grid-template-columns: 2fr 1fr auto; gap: 12px; align-items: end; margin-bottom: 12px; }
+.buscador .campo { margin-bottom: 0; }
+.resultado { color: var(--gris); margin: 8px 0 12px; }
+.libro-destacado { border-color: var(--verde); box-shadow: 0 0 0 2px #b7e2c4; }
