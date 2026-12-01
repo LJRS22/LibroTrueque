@@ -220,6 +220,7 @@ input:focus, select:focus { outline: 2px solid #9db5ea; border-color: var(--azul
 
     /* Formularios y botones a todo el ancho para tocarlos fácil con el dedo */
     .fila-campos, .buscador { grid-template-columns: 1fr; }
+    .fila-campos { gap: 0; }
     .buscador .botones .boton { flex: 1; }
     .portada .acciones { flex-direction: column; }
     .lista-libros, .lista-intercambios { grid-template-columns: 1fr; }
