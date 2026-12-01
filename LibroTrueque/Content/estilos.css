@@ -175,3 +175,58 @@ input[type=text], input[type=email], input[type=tel], input[type=password], sele
 .telefono { background: #e7f6ec; border: 1px solid #b7e2c4; color: var(--verde); padding: 10px 12px; border-radius: 6px; font-weight: 600; }
 .telefono a { color: var(--verde); }
 .separado { margin-top: 32px; }
+
+/* ---------- Detalles del menú ---------- */
+.globo {
+    display: inline-block; min-width: 20px; padding: 0 6px; margin-left: 4px;
+    background: #f97316; color: #fff; border-radius: 999px; font-size: .78rem; font-weight: 700; text-align: center;
+}
+.menu .usuario { opacity: .85; font-size: .95rem; }
+.menu .boton-menu { background: #fff; color: var(--azul); font-weight: 600; }
+.menu .boton-menu:hover { background: var(--azul-claro); }
+.menu-toggle, .menu-boton { display: none; }
+
+h1 { font-size: 1.7rem; margin: 0 0 6px; }
+h2 { font-size: 1.25rem; margin: 0 0 12px; }
+
+input:focus, select:focus { outline: 2px solid #9db5ea; border-color: var(--azul); }
+
+/* ==========================================================
+   CELULAR Y TABLETA
+   ========================================================== */
+
+/* Tableta: las columnas se apilan */
+@media (max-width: 900px) {
+    .dos-columnas { grid-template-columns: 1fr; }
+    .pasos { grid-template-columns: 1fr; }
+}
+
+/* Celular */
+@media (max-width: 640px) {
+    h1 { font-size: 1.4rem; }
+    .contenido { padding-top: 16px; }
+    .tarjeta { padding: 16px; }
+
+    /* Menú hamburguesa: se esconde y aparece al tocar el botón ☰ */
+    .barra { flex-wrap: wrap; }
+    .menu-boton {
+        display: block; font-size: 1.6rem; color: #fff; cursor: pointer; padding: 4px 10px; user-select: none;
+    }
+    .menu {
+        display: none; width: 100%; flex-direction: column; align-items: stretch; padding-bottom: 10px;
+    }
+    .menu a, .menu .usuario { padding: 12px; border-top: 1px solid rgba(255, 255, 255, .15); }
+    .menu-toggle:checked ~ .menu { display: flex; }
+
+    /* Formularios y botones a todo el ancho para tocarlos fácil con el dedo */
+    .fila-campos, .buscador { grid-template-columns: 1fr; }
+    .buscador .botones .boton { flex: 1; }
+    .portada .acciones { flex-direction: column; }
+    .lista-libros, .lista-intercambios { grid-template-columns: 1fr; }
+
+    /* Proponer: un libro debajo del otro */
+    .intercambio-vista { grid-template-columns: 1fr; }
+    .flecha { transform: rotate(90deg); }
+
+    input[type=text], input[type=email], input[type=tel], input[type=password], select { font-size: 16px; }
+}
