@@ -54,6 +54,7 @@
     <Content Include="Default.aspx" />
     <Content Include="Login.aspx" />
     <Content Include="MisLibros.aspx" />
+    <Content Include="Necesito.aspx" />
     <Content Include="Registro.aspx" />
     <Content Include="Salir.aspx" />
     <Content Include="Site.Master" />
@@ -86,6 +87,13 @@
     </Compile>
     <Compile Include="MisLibros.aspx.designer.cs">
       <DependentUpon>MisLibros.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Necesito.aspx.cs">
+      <DependentUpon>Necesito.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Necesito.aspx.designer.cs">
+      <DependentUpon>Necesito.aspx</DependentUpon>
     </Compile>
     <Compile Include="Registro.aspx.cs">
       <DependentUpon>Registro.aspx</DependentUpon>
