@@ -134,3 +134,26 @@ input[type=text], input[type=email], input[type=tel], input[type=password], sele
     display: inline-block; width: 32px; height: 32px; line-height: 32px;
     border-radius: 50%; background: var(--azul); color: #fff; text-align: center; font-weight: 700;
 }
+
+/* ---------- Mis libros ---------- */
+.dos-columnas { display: grid; grid-template-columns: 360px 1fr; gap: 20px; align-items: start; }
+.fila-campos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.botones { display: flex; flex-wrap: wrap; gap: 8px; }
+.lista-libros { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.libro h3 { margin: 0; font-size: 1.05rem; }
+.libro-cabeza { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.libro .datos { color: var(--gris); font-size: .92rem; margin: 8px 0 12px; }
+.libro-cambiado { opacity: .7; }
+.vacio { text-align: center; color: var(--gris); }
+
+.etiqueta { font-size: .78rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.etiqueta-verde { background: #e7f6ec; color: var(--verde); }
+.etiqueta-gris { background: #eceff3; color: var(--gris); }
+.etiqueta-naranja { background: #fff1e6; color: var(--naranja); }
+.etiqueta-roja { background: #fdecec; color: var(--rojo); }
+
+.boton-chico { padding: 6px 12px; font-size: .9rem; }
+.boton-peligro { background: var(--rojo); }
+.boton-peligro:hover { background: #8f1515; }
+.boton-exito { background: var(--verde); }
+.boton-exito:hover { background: #0f6430; }
