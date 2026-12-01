@@ -9,7 +9,7 @@
     <h2>Propuestas recibidas</h2>
     <p class="ayuda">Otros padres quieren uno de tus libros y te ofrecen uno de los suyos.</p>
 
-    <asp:Repeater ID="rptRecibidas" runat="server">
+    <asp:Repeater ID="rptRecibidas" runat="server" OnItemCommand="rptRecibidas_ItemCommand">
         <HeaderTemplate><div class="lista-intercambios"></HeaderTemplate>
         <ItemTemplate>
             <div class="tarjeta propuesta">
@@ -23,6 +23,18 @@
                     <br />por tu libro <strong><%#: Eval("TituloSolicitado") %></strong>
                 </p>
                 <p class="ayuda"><%# ((DateTime)Eval("Fecha")).ToString("dd/MM/yyyy h:mm tt") %></p>
+
+                <!-- Botones solo cuando la propuesta está pendiente -->
+                <asp:PlaceHolder runat="server" Visible='<%# Eval("Estado").ToString() == "Pendiente" %>'>
+                    <div class="botones">
+                        <asp:LinkButton runat="server" CommandName="Aceptar" CommandArgument='<%# Eval("Id") %>'
+                            CssClass="boton boton-chico boton-exito"
+                            OnClientClick="return confirm('¿Aceptar el intercambio? Ambos libros pasarán a intercambiado.');">Aceptar</asp:LinkButton>
+                        <asp:LinkButton runat="server" CommandName="Rechazar" CommandArgument='<%# Eval("Id") %>'
+                            CssClass="boton boton-chico boton-peligro"
+                            OnClientClick="return confirm('¿Rechazar esta propuesta?');">Rechazar</asp:LinkButton>
+                    </div>
+                </asp:PlaceHolder>
 
                 <asp:PlaceHolder runat="server" Visible='<%# Eval("Estado").ToString() == "Aceptado" %>'>
                     <div class="telefono">📞 Teléfono de <%#: Eval("OtroNombre") %>: <a href='tel:<%#: Eval("OtroTelefono") %>'><%#: Eval("OtroTelefono") %></a></div>
