@@ -1,0 +1,9 @@
+# Archivos generados por Visual Studio / compilación
+.vs/
+bin/
+obj/
+packages/
+*.user
+*.suo
+*.cache
+*.log
