@@ -1,0 +1,51 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="LibroTrueque.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="es">
+<head runat="server">
+    <meta charset="utf-8" />
+    <!-- Necesario para que la página se adapte al ancho del celular -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LibroTrueque</title>
+    <link href="~/Content/estilos.css" rel="stylesheet" runat="server" />
+    <asp:ContentPlaceHolder ID="head" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <header class="encabezado">
+            <div class="contenedor barra">
+                <a class="marca" href="Default.aspx">📚 LibroTrueque</a>
+
+                <!-- Menú para celular: el checkbox abre y cierra el menú solo con CSS -->
+                <input type="checkbox" id="menuToggle" class="menu-toggle" />
+                <label for="menuToggle" class="menu-boton" aria-label="Abrir menú">☰</label>
+
+                <nav class="menu">
+                    <asp:PlaceHolder ID="phPrivado" runat="server" Visible="false">
+                        <a href="Catalogo.aspx">Catálogo</a>
+                        <a href="MisLibros.aspx">Mis libros</a>
+                        <a href="Necesito.aspx">Necesito</a>
+                        <a href="Intercambios.aspx">Intercambios
+                            <asp:Label ID="lblPendientes" runat="server" CssClass="globo" Visible="false" />
+                        </a>
+                        <span class="usuario">👤 <asp:Literal ID="litNombre" runat="server" /></span>
+                        <a href="Salir.aspx" class="salir">Salir</a>
+                    </asp:PlaceHolder>
+                    <asp:PlaceHolder ID="phPublico" runat="server">
+                        <a href="Login.aspx">Iniciar sesión</a>
+                        <a href="Registro.aspx" class="boton-menu">Registrarse</a>
+                    </asp:PlaceHolder>
+                </nav>
+            </div>
+        </header>
+
+        <main class="contenedor contenido">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </main>
+
+        <footer class="pie">
+            <div class="contenedor">LibroTrueque &copy; <%: DateTime.Now.Year %> · Intercambio de libros escolares entre padres</div>
+        </footer>
+    </form>
+</body>
+</html>
