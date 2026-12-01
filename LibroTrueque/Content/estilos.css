@@ -163,3 +163,15 @@ input[type=text], input[type=email], input[type=tel], input[type=password], sele
 .buscador .campo { margin-bottom: 0; }
 .resultado { color: var(--gris); margin: 8px 0 12px; }
 .libro-destacado { border-color: var(--verde); box-shadow: 0 0 0 2px #b7e2c4; }
+
+/* ---------- Proponer intercambio ---------- */
+.intercambio-vista { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: center; }
+.flecha { font-size: 2rem; color: var(--azul); text-align: center; }
+
+/* ---------- Mis intercambios ---------- */
+.lista-intercambios { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.propuesta .cambio { margin: 10px 0 4px; }
+.propuesta .ayuda { margin: 4px 0 10px; }
+.telefono { background: #e7f6ec; border: 1px solid #b7e2c4; color: var(--verde); padding: 10px 12px; border-radius: 6px; font-weight: 600; }
+.telefono a { color: var(--verde); }
+.separado { margin-top: 32px; }

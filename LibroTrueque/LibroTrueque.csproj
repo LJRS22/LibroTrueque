@@ -53,9 +53,11 @@
   <ItemGroup>
     <Content Include="Catalogo.aspx" />
     <Content Include="Default.aspx" />
+    <Content Include="Intercambios.aspx" />
     <Content Include="Login.aspx" />
     <Content Include="MisLibros.aspx" />
     <Content Include="Necesito.aspx" />
+    <Content Include="Proponer.aspx" />
     <Content Include="Registro.aspx" />
     <Content Include="Salir.aspx" />
     <Content Include="Site.Master" />
@@ -82,6 +84,13 @@
     <Compile Include="Default.aspx.designer.cs">
       <DependentUpon>Default.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Intercambios.aspx.cs">
+      <DependentUpon>Intercambios.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Intercambios.aspx.designer.cs">
+      <DependentUpon>Intercambios.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Login.aspx.cs">
       <DependentUpon>Login.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -102,6 +111,13 @@
     </Compile>
     <Compile Include="Necesito.aspx.designer.cs">
       <DependentUpon>Necesito.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Proponer.aspx.cs">
+      <DependentUpon>Proponer.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Proponer.aspx.designer.cs">
+      <DependentUpon>Proponer.aspx</DependentUpon>
     </Compile>
     <Compile Include="Registro.aspx.cs">
       <DependentUpon>Registro.aspx</DependentUpon>
