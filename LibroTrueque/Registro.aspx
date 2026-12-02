@@ -8,14 +8,14 @@
         <asp:Label ID="lblMensaje" runat="server" CssClass="alerta alerta-error" Visible="false" />
 
         <div class="campo">
-            <label for="<%= txtNombre.ClientID %>">Nombre completo</label>
+            <label>Nombre completo</label>
             <asp:TextBox ID="txtNombre" runat="server" MaxLength="100" placeholder="Ej.: María Pérez" />
             <asp:RequiredFieldValidator runat="server" ControlToValidate="txtNombre"
                 ErrorMessage="Escribe tu nombre." CssClass="error" Display="Dynamic" />
         </div>
 
         <div class="campo">
-            <label for="<%= txtCorreo.ClientID %>">Correo electrónico</label>
+            <label>Correo electrónico</label>
             <asp:TextBox ID="txtCorreo" runat="server" TextMode="Email" MaxLength="150" placeholder="correo@ejemplo.com" />
             <asp:RequiredFieldValidator runat="server" ControlToValidate="txtCorreo"
                 ErrorMessage="Escribe tu correo." CssClass="error" Display="Dynamic" />
@@ -25,7 +25,7 @@
         </div>
 
         <div class="campo">
-            <label for="<%= txtTelefono.ClientID %>">Teléfono</label>
+            <label>Teléfono</label>
             <asp:TextBox ID="txtTelefono" runat="server" TextMode="Phone" MaxLength="20" placeholder="809-555-1234" />
             <asp:RequiredFieldValidator runat="server" ControlToValidate="txtTelefono"
                 ErrorMessage="Escribe tu teléfono." CssClass="error" Display="Dynamic" />
@@ -36,7 +36,7 @@
         </div>
 
         <div class="campo">
-            <label for="<%= txtContrasena.ClientID %>">Contraseña</label>
+            <label>Contraseña</label>
             <asp:TextBox ID="txtContrasena" runat="server" TextMode="Password" MaxLength="50" />
             <asp:RequiredFieldValidator runat="server" ControlToValidate="txtContrasena"
                 ErrorMessage="Escribe una contraseña." CssClass="error" Display="Dynamic" />
@@ -46,7 +46,7 @@
         </div>
 
         <div class="campo">
-            <label for="<%= txtConfirmar.ClientID %>">Confirmar contraseña</label>
+            <label>Confirmar contraseña</label>
             <asp:TextBox ID="txtConfirmar" runat="server" TextMode="Password" MaxLength="50" />
             <asp:RequiredFieldValidator runat="server" ControlToValidate="txtConfirmar"
                 ErrorMessage="Repite la contraseña." CssClass="error" Display="Dynamic" />

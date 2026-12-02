@@ -8,7 +8,5 @@ namespace LibroTrueque
 {
     public partial class _Default
     {
-        protected global::System.Web.UI.WebControls.HyperLink lnkPrincipal;
-        protected global::System.Web.UI.WebControls.HyperLink lnkSecundario;
     }
 }

@@ -7,7 +7,7 @@
         <asp:Label ID="lblMensaje" runat="server" CssClass="alerta alerta-error" Visible="false" />
 
         <div class="campo">
-            <label for="<%= txtCorreo.ClientID %>">Correo electrónico</label>
+            <label>Correo electrónico</label>
             <asp:TextBox ID="txtCorreo" runat="server" TextMode="Email" MaxLength="150" placeholder="correo@ejemplo.com" />
             <asp:RequiredFieldValidator runat="server" ControlToValidate="txtCorreo"
                 ErrorMessage="Escribe tu correo." CssClass="error" Display="Dynamic" />
@@ -17,7 +17,7 @@
         </div>
 
         <div class="campo">
-            <label for="<%= txtContrasena.ClientID %>">Contraseña</label>
+            <label>Contraseña</label>
             <asp:TextBox ID="txtContrasena" runat="server" TextMode="Password" MaxLength="50" />
             <asp:RequiredFieldValidator runat="server" ControlToValidate="txtContrasena"
                 ErrorMessage="Escribe tu contraseña." CssClass="error" Display="Dynamic" />

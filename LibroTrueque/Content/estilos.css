@@ -2,232 +2,90 @@
    LibroTrueque - Hoja de estilos
    ========================================================== */
 
-:root {
-    --azul: #1d4296;
-    --azul-oscuro: #15306e;
-    --azul-claro: #e8eefb;
-    --texto: #1f2937;
-    --gris: #6b7280;
-    --borde: #d6dce8;
-    --fondo: #f4f6fb;
-    --verde: #15803d;
-    --rojo: #b91c1c;
-    --naranja: #c2410c;
-}
-
 * { box-sizing: border-box; }
 
 body {
     margin: 0;
-    font-family: "Segoe UI", Roboto, Arial, sans-serif;
-    color: var(--texto);
-    background: var(--fondo);
-    line-height: 1.5;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #1f2937;
+    background: #f4f6fb;
 }
 
-a { color: var(--azul); }
+a { color: #1d4296; }
 
-.contenedor {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 16px;
-}
+.contenedor { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+.contenido { padding-top: 20px; padding-bottom: 40px; }
 
 /* ---------- Encabezado y menú ---------- */
-.encabezado {
-    background: var(--azul);
-    color: #fff;
-}
-
-.barra {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 60px;
-}
-
-.marca {
-    color: #fff;
-    font-size: 1.3rem;
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.menu { display: flex; align-items: center; gap: 4px; }
-
-.menu a, .menu .usuario {
-    color: #fff;
-    text-decoration: none;
-    padding: 8px 12px;
-    border-radius: 6px;
-}
-
-.menu a:hover { background: var(--azul-oscuro); }
-
-.contenido { padding-top: 24px; padding-bottom: 40px; min-height: 70vh; }
-
-.pie {
-    text-align: center;
-    color: var(--gris);
-    font-size: .9rem;
-    padding: 20px 0;
-    border-top: 1px solid var(--borde);
-}
+.encabezado { background: #1d4296; }
+.barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 10px 16px; }
+.marca { color: #fff; font-size: 1.3rem; font-weight: bold; text-decoration: none; }
+.menu { display: flex; flex-wrap: wrap; gap: 4px; }
+.menu a { color: #fff; text-decoration: none; padding: 8px 10px; border-radius: 6px; }
+.menu a:hover { background: #15306e; }
 
 /* ---------- Tarjetas y formularios ---------- */
-.tarjeta {
-    background: #fff;
-    border: 1px solid var(--borde);
-    border-radius: 10px;
-    padding: 20px;
-}
+.tarjeta { background: #fff; border: 1px solid #d6dce8; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+.formulario-angosto { max-width: 420px; margin: 0 auto; }
+.portada { text-align: center; }
 
-.formulario-angosto { max-width: 440px; margin: 0 auto; }
-
-.campo { margin-bottom: 14px; }
-
-.campo label { display: block; font-weight: 600; margin-bottom: 4px; }
+.campo { margin-bottom: 12px; }
+.campo label { display: block; font-weight: bold; margin-bottom: 4px; }
 
 input[type=text], input[type=email], input[type=tel], input[type=password], select {
     width: 100%;
-    padding: 10px 12px;
-    font-size: 1rem;
-    border: 1px solid var(--borde);
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #d6dce8;
     border-radius: 6px;
-    background: #fff;
 }
 
-.error { display: block; color: var(--rojo); font-size: .9rem; margin-top: 4px; }
-
-.ayuda { color: var(--gris); font-size: .9rem; }
-
+.error { display: block; color: #b91c1c; font-size: .9rem; margin-top: 4px; }
+.ayuda { color: #6b7280; font-size: .9rem; }
 .centrado { text-align: center; }
 
-.alerta { display: block; padding: 12px 14px; border-radius: 6px; margin-bottom: 16px; }
-.alerta-error { background: #fdecec; color: var(--rojo); border: 1px solid #f5c2c2; }
-.alerta-exito { background: #e7f6ec; color: var(--verde); border: 1px solid #b7e2c4; }
+.alerta { display: block; padding: 12px; border-radius: 6px; margin-bottom: 16px; }
+.alerta-error { background: #fdecec; color: #b91c1c; }
+.alerta-exito { background: #e7f6ec; color: #15803d; }
 
 /* ---------- Botones ---------- */
 .boton {
     display: inline-block;
-    background: var(--azul);
+    background: #1d4296;
     color: #fff;
     border: none;
-    padding: 10px 18px;
+    padding: 10px 16px;
     font-size: 1rem;
     border-radius: 6px;
     cursor: pointer;
     text-decoration: none;
-    text-align: center;
 }
-
-.boton:hover { background: var(--azul-oscuro); }
-.boton-secundario { background: #fff; color: var(--azul); border: 1px solid var(--azul); }
-.boton-secundario:hover { background: var(--azul-claro); }
-.boton-bloque { width: 100%; }
-
-/* ---------- Portada ---------- */
-.portada { text-align: center; padding: 30px 0; }
-.portada .acciones { display: flex; gap: 10px; justify-content: center; }
-.pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.paso .numero {
-    display: inline-block; width: 32px; height: 32px; line-height: 32px;
-    border-radius: 50%; background: var(--azul); color: #fff; text-align: center; font-weight: 700;
-}
-
-/* ---------- Mis libros ---------- */
-.dos-columnas { display: grid; grid-template-columns: 360px 1fr; gap: 20px; align-items: start; }
-.fila-campos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.botones { display: flex; flex-wrap: wrap; gap: 8px; }
-.lista-libros { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
-.libro h3 { margin: 0; font-size: 1.05rem; }
-.libro-cabeza { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-.libro .datos { color: var(--gris); font-size: .92rem; margin: 8px 0 12px; }
-.libro-cambiado { opacity: .7; }
-.vacio { text-align: center; color: var(--gris); }
-
-.etiqueta { font-size: .78rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
-.etiqueta-verde { background: #e7f6ec; color: var(--verde); }
-.etiqueta-gris { background: #eceff3; color: var(--gris); }
-.etiqueta-naranja { background: #fff1e6; color: var(--naranja); }
-.etiqueta-roja { background: #fdecec; color: var(--rojo); }
-
+.boton-secundario { background: #fff; color: #1d4296; border: 1px solid #1d4296; }
 .boton-chico { padding: 6px 12px; font-size: .9rem; }
-.boton-peligro { background: var(--rojo); }
-.boton-peligro:hover { background: #8f1515; }
-.boton-exito { background: var(--verde); }
-.boton-exito:hover { background: #0f6430; }
+.boton-peligro { background: #b91c1c; }
+.boton-exito { background: #15803d; }
 
-/* ---------- Catálogo ---------- */
-.buscador { display: grid; grid-template-columns: 2fr 1fr auto; gap: 12px; align-items: end; margin-bottom: 12px; }
-.buscador .campo { margin-bottom: 0; }
-.resultado { color: var(--gris); margin: 8px 0 12px; }
-.libro-destacado { border-color: var(--verde); box-shadow: 0 0 0 2px #b7e2c4; }
+/* ---------- Listas de libros e intercambios ---------- */
+.dos-columnas { display: grid; grid-template-columns: 340px 1fr; gap: 20px; align-items: start; }
+.lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.libro h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.datos { color: #6b7280; font-size: .92rem; }
 
-/* ---------- Proponer intercambio ---------- */
-.intercambio-vista { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: center; }
-.flecha { font-size: 2rem; color: var(--azul); text-align: center; }
+/* Etiquetas de estado: la clase es el mismo texto del estado */
+.etiqueta { font-size: .8rem; font-weight: bold; padding: 2px 8px; border-radius: 10px; }
+.Disponible, .Aceptado { background: #e7f6ec; color: #15803d; }
+.Intercambiado { background: #eceff3; color: #6b7280; }
+.Pendiente { background: #fff1e6; color: #c2410c; }
+.Rechazado { background: #fdecec; color: #b91c1c; }
 
-/* ---------- Mis intercambios ---------- */
-.lista-intercambios { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
-.propuesta .cambio { margin: 10px 0 4px; }
-.propuesta .ayuda { margin: 4px 0 10px; }
-.telefono { background: #e7f6ec; border: 1px solid #b7e2c4; color: var(--verde); padding: 10px 12px; border-radius: 6px; font-weight: 600; }
-.telefono a { color: var(--verde); }
-.separado { margin-top: 32px; }
-
-/* ---------- Detalles del menú ---------- */
-.globo {
-    display: inline-block; min-width: 20px; padding: 0 6px; margin-left: 4px;
-    background: #f97316; color: #fff; border-radius: 999px; font-size: .78rem; font-weight: 700; text-align: center;
-}
-.menu .usuario { opacity: .85; font-size: .95rem; }
-.menu .boton-menu { background: #fff; color: var(--azul); font-weight: 600; }
-.menu .boton-menu:hover { background: var(--azul-claro); }
-.menu-toggle, .menu-boton { display: none; }
-
-h1 { font-size: 1.7rem; margin: 0 0 6px; }
-h2 { font-size: 1.25rem; margin: 0 0 12px; }
-
-input:focus, select:focus { outline: 2px solid #9db5ea; border-color: var(--azul); }
+.telefono { background: #e7f6ec; color: #15803d; padding: 10px; border-radius: 6px; font-weight: bold; }
 
 /* ==========================================================
-   CELULAR Y TABLETA
+   CELULAR: en pantallas de 700px o menos todo va en una columna
    ========================================================== */
-
-/* Tableta: las columnas se apilan */
-@media (max-width: 900px) {
+@media (max-width: 700px) {
     .dos-columnas { grid-template-columns: 1fr; }
-    .pasos { grid-template-columns: 1fr; }
+    .lista { grid-template-columns: 1fr; }
+    .boton { width: 100%; text-align: center; margin-bottom: 8px; }
 }
-
-/* Celular */
-@media (max-width: 640px) {
-    h1 { font-size: 1.4rem; }
-    .contenido { padding-top: 16px; }
-    .tarjeta { padding: 16px; }
-
-    /* Menú hamburguesa: se esconde y aparece al tocar el botón ☰ */
-    .barra { flex-wrap: wrap; }
-    .menu-boton {
-        display: block; font-size: 1.6rem; color: #fff; cursor: pointer; padding: 4px 10px; user-select: none;
-    }
-    .menu {
-        display: none; width: 100%; flex-direction: column; align-items: stretch; padding-bottom: 10px;
-    }
-    .menu a, .menu .usuario { padding: 12px; border-top: 1px solid rgba(255, 255, 255, .15); }
-    .menu-toggle:checked ~ .menu { display: flex; }
-
-    /* Formularios y botones a todo el ancho para tocarlos fácil con el dedo */
-    .fila-campos, .buscador { grid-template-columns: 1fr; }
-    .fila-campos { gap: 0; }
-    .buscador .botones .boton { flex: 1; }
-    .portada .acciones { flex-direction: column; }
-    .lista-libros, .lista-intercambios { grid-template-columns: 1fr; }
-
-    /* Proponer: un libro debajo del otro */
-    .intercambio-vista { grid-template-columns: 1fr; }
-    .flecha { transform: rotate(90deg); }
-
-    input[type=text], input[type=email], input[type=tel], input[type=password], select { font-size: 16px; }
-}
+.boton-bloque { width: 100%; }

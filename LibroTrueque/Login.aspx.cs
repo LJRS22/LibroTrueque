@@ -10,27 +10,30 @@ namespace LibroTrueque
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (Session["UsuarioId"] != null)
+            // Viene de Registro.aspx después de crear la cuenta
+            if (!IsPostBack && Request.QueryString["registrado"] == "1")
             {
-                Response.Redirect("~/Catalogo.aspx");
+                lblMensaje.Text = "Cuenta creada. Ya puedes iniciar sesión.";
+                lblMensaje.CssClass = "alerta alerta-exito";
+                lblMensaje.Visible = true;
             }
         }
 
         protected void btnEntrar_Click(object sender, EventArgs e)
         {
+            // Validación del lado del servidor
             if (!Page.IsValid) return;
 
-            // Se busca un usuario con ese correo y ese hash de contraseña
+            // Se busca un usuario con ese correo y esa contraseña (guardada como hash)
             DataTable tabla = Conexion.Consultar(
-                @"SELECT Id, Nombre FROM Usuarios
-                  WHERE Correo = @Correo AND Contrasena = @Contrasena",
-                new SqlParameter("@Correo", txtCorreo.Text.Trim().ToLower()),
+                "SELECT Id, Nombre FROM Usuarios WHERE Correo = @Correo AND Contrasena = @Contrasena",
+                new SqlParameter("@Correo", txtCorreo.Text.Trim()),
                 new SqlParameter("@Contrasena", Seguridad.HashContrasena(txtContrasena.Text)));
 
             if (tabla.Rows.Count == 0)
             {
-                // No se dice cuál de los dos está mal, por seguridad
                 lblMensaje.Text = "Correo o contraseña incorrectos.";
+                lblMensaje.CssClass = "alerta alerta-error";
                 lblMensaje.Visible = true;
                 return;
             }
@@ -38,22 +41,7 @@ namespace LibroTrueque
             // Se guardan los datos del padre en la sesión
             Session["UsuarioId"] = Convert.ToInt32(tabla.Rows[0]["Id"]);
             Session["Nombre"] = tabla.Rows[0]["Nombre"].ToString();
-
-            Response.Redirect(PaginaDeRegreso());
-        }
-
-        /// <summary>
-        /// Devuelve la página a la que el usuario quería ir antes de iniciar sesión.
-        /// Solo se aceptan direcciones de este mismo sitio (empiezan con "/" pero no con "//").
-        /// </summary>
-        private string PaginaDeRegreso()
-        {
-            string volver = Request.QueryString["volver"];
-            if (!string.IsNullOrEmpty(volver) && volver.StartsWith("/") && !volver.StartsWith("//") && !volver.Contains("\\"))
-            {
-                return volver;
-            }
-            return "~/Catalogo.aspx";
+            Response.Redirect("Catalogo.aspx");
         }
     }
 }
