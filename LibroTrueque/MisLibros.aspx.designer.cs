@@ -14,11 +14,10 @@ namespace LibroTrueque
         protected global::System.Web.UI.WebControls.TextBox txtTitulo;
         protected global::System.Web.UI.WebControls.TextBox txtMateria;
         protected global::System.Web.UI.WebControls.DropDownList ddlGrado;
-        protected global::System.Web.UI.WebControls.DropDownList ddlEstado;
         protected global::System.Web.UI.WebControls.TextBox txtEditorial;
+        protected global::System.Web.UI.WebControls.DropDownList ddlEstado;
         protected global::System.Web.UI.WebControls.Button btnGuardar;
         protected global::System.Web.UI.WebControls.Button btnCancelar;
         protected global::System.Web.UI.WebControls.Repeater rptLibros;
-        protected global::System.Web.UI.WebControls.Panel pnlVacio;
     }
 }

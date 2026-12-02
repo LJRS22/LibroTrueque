@@ -2,50 +2,48 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
     <h1>Catálogo de libros</h1>
-    <p class="ayuda">Libros disponibles de otros padres. Busca por título o por grado.</p>
+    <p class="ayuda">Libros disponibles de otros padres.</p>
 
-    <!-- DefaultButton: al presionar Enter en el cuadro de texto se ejecuta la búsqueda -->
-    <asp:Panel ID="pnlBuscar" runat="server" CssClass="tarjeta buscador" DefaultButton="btnBuscar">
+    <!-- Buscador por título o por grado -->
+    <div class="tarjeta">
         <div class="campo">
-            <label for="<%= txtBuscar.ClientID %>">Título</label>
-            <asp:TextBox ID="txtBuscar" runat="server" MaxLength="150" placeholder="Ej.: Matemática" />
+            <label>Título</label>
+            <asp:TextBox ID="txtBuscar" runat="server" MaxLength="150" />
         </div>
         <div class="campo">
-            <label for="<%= ddlGrado.ClientID %>">Grado</label>
-            <asp:DropDownList ID="ddlGrado" runat="server" />
+            <label>Grado</label>
+            <asp:DropDownList ID="ddlGrado" runat="server">
+                <asp:ListItem Value="">Todos los grados</asp:ListItem>
+                <asp:ListItem>1ro Primaria</asp:ListItem>
+                <asp:ListItem>2do Primaria</asp:ListItem>
+                <asp:ListItem>3ro Primaria</asp:ListItem>
+                <asp:ListItem>4to Primaria</asp:ListItem>
+                <asp:ListItem>5to Primaria</asp:ListItem>
+                <asp:ListItem>6to Primaria</asp:ListItem>
+                <asp:ListItem>1ro Secundaria</asp:ListItem>
+                <asp:ListItem>2do Secundaria</asp:ListItem>
+                <asp:ListItem>3ro Secundaria</asp:ListItem>
+                <asp:ListItem>4to Secundaria</asp:ListItem>
+                <asp:ListItem>5to Secundaria</asp:ListItem>
+                <asp:ListItem>6to Secundaria</asp:ListItem>
+            </asp:DropDownList>
         </div>
-        <div class="botones">
-            <asp:Button ID="btnBuscar" runat="server" Text="Buscar" CssClass="boton" OnClick="btnBuscar_Click" />
-            <asp:Button ID="btnLimpiar" runat="server" Text="Ver todos" CssClass="boton boton-secundario" OnClick="btnLimpiar_Click" />
-        </div>
-    </asp:Panel>
+        <asp:Button ID="btnBuscar" runat="server" Text="Buscar" CssClass="boton" OnClick="btnBuscar_Click" />
+    </div>
 
-    <p class="resultado"><asp:Literal ID="litResultado" runat="server" /></p>
-
-    <asp:Repeater ID="rptCatalogo" runat="server">
-        <HeaderTemplate><div class="lista-libros"></HeaderTemplate>
-        <ItemTemplate>
-            <div class="tarjeta libro <%# Convert.ToInt32(Eval("LoNecesito")) == 1 ? "libro-destacado" : "" %>">
-                <div class="libro-cabeza">
+    <div class="lista">
+        <asp:Repeater ID="rptCatalogo" runat="server">
+            <ItemTemplate>
+                <div class="tarjeta libro">
                     <h3><%#: Eval("Titulo") %></h3>
-                    <span class="etiqueta etiqueta-gris"><%#: Eval("EstadoFisico") %></span>
+                    <p class="datos">
+                        <%#: Eval("Materia") %> · <%#: Eval("Grado") %><br />
+                        Editorial: <%#: Eval("Editorial") %> · Estado: <%#: Eval("EstadoFisico") %><br />
+                        Lo tiene: <strong><%#: Eval("Dueno") %></strong>
+                    </p>
+                    <a class="boton boton-chico" href='Proponer.aspx?libro=<%# Eval("Id") %>'>Proponer intercambio</a>
                 </div>
-                <%# Convert.ToInt32(Eval("LoNecesito")) == 1 ? "<span class='etiqueta etiqueta-verde'>★ Lo necesitas</span>" : "" %>
-                <p class="datos">
-                    <%#: Eval("Materia") %> · <%#: Eval("Grado") %><br />
-                    Editorial: <%#: Eval("Editorial") %><br />
-                    Lo tiene: <strong><%#: Eval("Dueno") %></strong>
-                </p>
-                <asp:HyperLink runat="server" CssClass="boton boton-chico"
-                    NavigateUrl='<%# "~/Proponer.aspx?libro=" + Eval("Id") %>'
-                    Visible='<%# Convert.ToInt32(Eval("YaPropuesto")) == 0 %>'>Proponer intercambio</asp:HyperLink>
-                <%# Convert.ToInt32(Eval("YaPropuesto")) == 1 ? "<span class='etiqueta etiqueta-naranja'>Ya enviaste una propuesta</span>" : "" %>
-            </div>
-        </ItemTemplate>
-        <FooterTemplate></div></FooterTemplate>
-    </asp:Repeater>
-
-    <asp:Panel ID="pnlVacio" runat="server" CssClass="tarjeta vacio" Visible="false">
-        No se encontraron libros con esos datos.
-    </asp:Panel>
+            </ItemTemplate>
+        </asp:Repeater>
+    </div>
 </asp:Content>

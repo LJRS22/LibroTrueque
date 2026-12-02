@@ -66,7 +66,6 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Clases\Conexion.cs" />
-    <Compile Include="Clases\Listas.cs" />
     <Compile Include="Clases\PaginaSegura.cs" />
     <Compile Include="Clases\Seguridad.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

@@ -8,12 +8,10 @@ namespace LibroTrueque
 {
     public partial class Necesito
     {
-        protected global::System.Web.UI.WebControls.Label lblMensaje;
         protected global::System.Web.UI.WebControls.TextBox txtTitulo;
         protected global::System.Web.UI.WebControls.TextBox txtMateria;
         protected global::System.Web.UI.WebControls.DropDownList ddlGrado;
         protected global::System.Web.UI.WebControls.Button btnAgregar;
         protected global::System.Web.UI.WebControls.Repeater rptNecesito;
-        protected global::System.Web.UI.WebControls.Panel pnlVacio;
     }
 }
