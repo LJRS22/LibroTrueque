@@ -59,9 +59,7 @@ LibroTrueque/
     ├── Intercambios.aspx           Propuestas recibidas y enviadas (aceptar / rechazar)
     ├── Clases/
     │   ├── Conexion.cs             Métodos de ADO.NET (Consultar, Ejecutar, ValorUnico)
-    │   ├── Seguridad.cs            Hash SHA-256 de la contraseña
-    │   ├── PaginaSegura.cs         Página base que exige sesión iniciada
-    │   └── Listas.cs               Listas de grados y estados físicos
+    │   └── Seguridad.cs            Hash SHA-256 de la contraseña
     └── Content/estilos.css         Diseño (incluye las reglas para celular)
 ```
 
@@ -80,9 +78,10 @@ LibroTrueque/
 
 ## Cómo se cumple cada requisito
 
+- **Iniciar sesión**: al entrar se guarda `Session["UsuarioId"]`. Cada página privada revisa en `Page_Load` que exista; si no, manda a `Login.aspx`.
 - **Consultas con parámetros**: todas las consultas usan `@Parametros` con `SqlParameter`; nunca se concatena texto del usuario en el SQL.
-- **Seguridad**: cada consulta de libros, necesitados e intercambios filtra por el `UsuarioId` de la sesión, así un padre no puede editar ni borrar datos de otro. La contraseña se guarda como hash.
-- **Validaciones**: `RequiredFieldValidator`, `RegularExpressionValidator` (correo, teléfono, contraseña de 6+ caracteres) y `CompareValidator` (confirmar contraseña). Se validan en el navegador y otra vez en el servidor con `Page.IsValid`. También se valida el correo repetido y que los libros sigan disponibles.
-- **Aceptar un intercambio**: se hace en una **transacción**: los dos libros pasan a `Disponible = 0`, la propuesta queda `Aceptado` y las otras propuestas pendientes con esos libros se rechazan solas. Si algo falla se hace `Rollback`.
-- **Teléfono**: la consulta solo trae el teléfono del otro padre cuando la propuesta está `Aceptado`.
-- **Celular**: etiqueta `viewport`, menú hamburguesa hecho solo con CSS (checkbox) y columnas que se apilan con `@media (max-width: 640px)`.
+- **Cada padre ve solo lo suyo**: las consultas de libros y necesitados filtran por el `UsuarioId` de la sesión. La contraseña se guarda como hash.
+- **Validaciones**: `RequiredFieldValidator`, `RegularExpressionValidator` (correo, teléfono, contraseña de 6+ caracteres) y `CompareValidator` (confirmar contraseña). Se validan en el navegador y otra vez en el servidor con `Page.IsValid`. Además no se permite registrar un correo repetido.
+- **Aceptar un intercambio**: dos `UPDATE`: la propuesta pasa a `Aceptado` (solo si los dos libros siguen disponibles) y los dos libros pasan a `Disponible = 0` (intercambiado).
+- **Teléfono**: en *Mis intercambios* el teléfono del otro padre solo se muestra cuando la propuesta está `Aceptado`.
+- **Celular**: etiqueta `viewport`, menú que se acomoda solo (`flex-wrap`) y columnas que se apilan con `@media (max-width: 700px)`.

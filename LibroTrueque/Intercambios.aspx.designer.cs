@@ -10,8 +10,6 @@ namespace LibroTrueque
     {
         protected global::System.Web.UI.WebControls.Label lblMensaje;
         protected global::System.Web.UI.WebControls.Repeater rptRecibidas;
-        protected global::System.Web.UI.WebControls.Panel pnlSinRecibidas;
         protected global::System.Web.UI.WebControls.Repeater rptEnviadas;
-        protected global::System.Web.UI.WebControls.Panel pnlSinEnviadas;
     }
 }
