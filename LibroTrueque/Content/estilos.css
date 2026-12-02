@@ -1,84 +1,84 @@
 /* ==========================================================
    LibroTrueque - Hoja de estilos
+   Diseño sencillo: fondo gris claro, cajas blancas y un color verde.
    ========================================================== */
 
 * { box-sizing: border-box; }
 
 body {
     margin: 0;
-    font-family: "Segoe UI", Arial, sans-serif;
-    color: #1f2937;
-    background: #f4f6fb;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #222;
+    background: #f2f2f2;
 }
 
-a { color: #1d4296; }
+a { color: #0f766e; }
 
-.contenedor { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+.contenedor { max-width: 960px; margin: 0 auto; padding: 0 15px; }
 .contenido { padding-top: 20px; padding-bottom: 40px; }
 
 /* ---------- Encabezado y menú ---------- */
-.encabezado { background: #1d4296; }
-.barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 10px 16px; }
-.marca { color: #fff; font-size: 1.3rem; font-weight: bold; text-decoration: none; }
-.menu { display: flex; flex-wrap: wrap; gap: 4px; }
-.menu a { color: #fff; text-decoration: none; padding: 8px 10px; border-radius: 6px; }
-.menu a:hover { background: #15306e; }
+.encabezado { background: #0f766e; }
+.barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 12px 15px; }
+.marca { color: #fff; font-size: 1.4rem; font-weight: bold; text-decoration: none; }
+.menu { display: flex; flex-wrap: wrap; gap: 15px; }
+.menu a { color: #fff; text-decoration: none; }
+.menu a:hover { text-decoration: underline; }
 
-/* ---------- Tarjetas y formularios ---------- */
-.tarjeta { background: #fff; border: 1px solid #d6dce8; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
-.formulario-angosto { max-width: 420px; margin: 0 auto; }
+/* ---------- Cajas y formularios ---------- */
+.tarjeta { background: #fff; border: 1px solid #ddd; padding: 15px; margin-bottom: 15px; }
+.formulario-angosto { max-width: 400px; margin: 0 auto; }
 .portada { text-align: center; }
 
 .campo { margin-bottom: 12px; }
-.campo label { display: block; font-weight: bold; margin-bottom: 4px; }
+.campo label { display: block; margin-bottom: 4px; }
 
 input[type=text], input[type=email], input[type=tel], input[type=password], select {
     width: 100%;
-    padding: 10px;
+    padding: 8px;
     font-size: 16px;
-    border: 1px solid #d6dce8;
-    border-radius: 6px;
+    border: 1px solid #bbb;
 }
 
-.error { display: block; color: #b91c1c; font-size: .9rem; margin-top: 4px; }
-.ayuda { color: #6b7280; font-size: .9rem; }
+.error { display: block; color: #c00; font-size: .9rem; margin-top: 3px; }
+.ayuda { color: #666; font-size: .9rem; }
 .centrado { text-align: center; }
 
-.alerta { display: block; padding: 12px; border-radius: 6px; margin-bottom: 16px; }
-.alerta-error { background: #fdecec; color: #b91c1c; }
-.alerta-exito { background: #e7f6ec; color: #15803d; }
+.alerta { display: block; padding: 10px; margin-bottom: 15px; border: 1px solid; }
+.alerta-error { background: #fdeaea; color: #c00; }
+.alerta-exito { background: #e6f4ea; color: #1a7f37; }
 
 /* ---------- Botones ---------- */
 .boton {
     display: inline-block;
-    background: #1d4296;
+    background: #0f766e;
     color: #fff;
     border: none;
-    padding: 10px 16px;
+    padding: 9px 15px;
     font-size: 1rem;
-    border-radius: 6px;
     cursor: pointer;
     text-decoration: none;
 }
-.boton-secundario { background: #fff; color: #1d4296; border: 1px solid #1d4296; }
-.boton-chico { padding: 6px 12px; font-size: .9rem; }
-.boton-peligro { background: #b91c1c; }
-.boton-exito { background: #15803d; }
+.boton-secundario { background: #888; }
+.boton-chico { padding: 5px 10px; font-size: .9rem; }
+.boton-peligro { background: #c00; }
+.boton-exito { background: #1a7f37; }
+.boton-bloque { width: 100%; }
 
 /* ---------- Listas de libros e intercambios ---------- */
-.dos-columnas { display: grid; grid-template-columns: 340px 1fr; gap: 20px; align-items: start; }
-.lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
-.libro h3 { margin: 0 0 6px; font-size: 1.05rem; }
-.datos { color: #6b7280; font-size: .92rem; }
+.dos-columnas { display: grid; grid-template-columns: 320px 1fr; gap: 20px; align-items: start; }
+.lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 15px; }
+.libro h3 { margin: 0 0 5px; font-size: 1.05rem; }
+.datos { color: #666; font-size: .9rem; }
 
 /* Etiquetas de estado: la clase es el mismo texto del estado */
-.etiqueta { font-size: .8rem; font-weight: bold; padding: 2px 8px; border-radius: 10px; }
-.Disponible, .Aceptado { background: #e7f6ec; color: #15803d; }
-.Intercambiado { background: #eceff3; color: #6b7280; }
-.Pendiente { background: #fff1e6; color: #c2410c; }
-.Rechazado { background: #fdecec; color: #b91c1c; }
+.etiqueta { font-size: .8rem; font-weight: bold; }
+.Disponible, .Aceptado { color: #1a7f37; }
+.Intercambiado { color: #666; }
+.Pendiente { color: #b45309; }
+.Rechazado { color: #c00; }
 
-.telefono { background: #e7f6ec; color: #15803d; padding: 10px; border-radius: 6px; font-weight: bold; }
+.telefono { background: #e6f4ea; color: #1a7f37; padding: 8px; font-weight: bold; }
 
 /* ==========================================================
    CELULAR: en pantallas de 700px o menos todo va en una columna
@@ -88,4 +88,3 @@ input[type=text], input[type=email], input[type=tel], input[type=password], sele
     .lista { grid-template-columns: 1fr; }
     .boton { width: 100%; text-align: center; margin-bottom: 8px; }
 }
-.boton-bloque { width: 100%; }
