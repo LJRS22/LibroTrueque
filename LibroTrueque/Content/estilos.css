@@ -1,6 +1,6 @@
 /* ==========================================================
    LibroTrueque - Hoja de estilos
-   Diseño sencillo: fondo gris claro, cajas blancas y un color verde.
+   Diseño sencillo con colores de librería: madera, papel y cuero.
    ========================================================== */
 
 * { box-sizing: border-box; }
@@ -8,17 +8,17 @@
 body {
     margin: 0;
     font-family: Arial, Helvetica, sans-serif;
-    color: #222;
-    background: #f2f2f2;
+    color: #2b2118;
+    background: #f5efe6;
 }
 
-a { color: #0f766e; }
+a { color: #7a4a2a; }
 
 .contenedor { max-width: 960px; margin: 0 auto; padding: 0 15px; }
 .contenido { padding-top: 20px; padding-bottom: 40px; }
 
 /* ---------- Encabezado y menú ---------- */
-.encabezado { background: #0f766e; }
+.encabezado { background: #5c3a21; border-bottom: 4px solid #c9a227; }
 .barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 12px 15px; }
 .marca { color: #fff; font-size: 1.4rem; font-weight: bold; text-decoration: none; }
 .menu { display: flex; flex-wrap: wrap; gap: 15px; }
@@ -26,7 +26,7 @@ a { color: #0f766e; }
 .menu a:hover { text-decoration: underline; }
 
 /* ---------- Cajas y formularios ---------- */
-.tarjeta { background: #fff; border: 1px solid #ddd; padding: 15px; margin-bottom: 15px; }
+.tarjeta { background: #fffdf8; border: 1px solid #e0d4c3; padding: 15px; margin-bottom: 15px; }
 .formulario-angosto { max-width: 400px; margin: 0 auto; }
 .portada { text-align: center; }
 
@@ -37,7 +37,7 @@ input[type=text], input[type=email], input[type=tel], input[type=password], sele
     width: 100%;
     padding: 8px;
     font-size: 16px;
-    border: 1px solid #bbb;
+    border: 1px solid #c9b8a3;
 }
 
 .error { display: block; color: #c00; font-size: .9rem; margin-top: 3px; }
@@ -51,7 +51,7 @@ input[type=text], input[type=email], input[type=tel], input[type=password], sele
 /* ---------- Botones ---------- */
 .boton {
     display: inline-block;
-    background: #0f766e;
+    background: #7a4a2a;
     color: #fff;
     border: none;
     padding: 9px 15px;
@@ -59,7 +59,7 @@ input[type=text], input[type=email], input[type=tel], input[type=password], sele
     cursor: pointer;
     text-decoration: none;
 }
-.boton-secundario { background: #888; }
+.boton-secundario { background: #9c8b78; }
 .boton-chico { padding: 5px 10px; font-size: .9rem; }
 .boton-peligro { background: #c00; }
 .boton-exito { background: #1a7f37; }
