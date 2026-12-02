@@ -13,7 +13,7 @@
     <form id="form1" runat="server">
         <header class="encabezado">
             <div class="contenedor barra">
-                <a class="marca" href="Default.aspx">📚 LibroTrueque</a>
+                <a class="marca" href="Default.aspx">LibroTrueque</a>
 
                 <nav class="menu">
                     <!-- Menú para el padre que inició sesión -->
